@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Register as Employer - Job Nation{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Register as Employer</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email (Gmail only):</label>
+                <input type="email" id="email" name="email" class="form-control" required placeholder="example@gmail.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="organization_name">Organization Name:</label>
+                <input type="text" id="organization_name" name="organization_name" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary shine-btn" style="width: 100%;">Register</button>
+        </form>
+        <div class="auth-links">
+            <p>Already have an account? <a href="{{ url_for('auth.admin_login') }}">Login here</a></p>
+            <p>Are you a job seeker? <a href="{{ url_for('auth.user_register') }}">Register as Job Seeker</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

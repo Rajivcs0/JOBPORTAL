@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Jobs - Job Nation{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Manage Jobs</h1>
+    
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <a href="{{ url_for('admin.post_job') }}" class="btn btn-primary shine-btn">Post New Job</a>
+    </div>
+    
+    <div class="table-container">
+        {% if jobs.items %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Posted Date</th>
+                        <th>Status</th>
+                        <th>Applications</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs.items %}
+                    <tr>
+                        <td><strong>{{ job.title }}</strong></td>
+                        <td>{{ job.company }}</td>
+                        <td>{{ job.location or 'Not specified' }}</td>
+                        <td>{{ job.posted_date.strftime('%Y-%m-%d') }}</td>
+                        <td><span class="status-badge {% if job.is_active %}status-approved{% else %}status-rejected{% endif %}">{% if job.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+                        <td>{{ job.applications|length }} applications</td>
+                        <td>
+                            <a href="{{ url_for('admin.view_applicants', job_id=job.id) }}" class="btn btn-primary btn-sm">View Applicants</a>
+                            <form method="POST" action="{{ url_for('admin.toggle_job_status', job_id=job.id) }}" style="display: inline;">
+                                <button type="submit" class="btn {% if job.is_active %}btn-danger{% else %}btn-success{% endif %} btn-sm">
+                                    {% if job.is_active %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <!-- Pagination -->
+            {% if jobs.pages > 1 %}
+            <div class="pagination-container" style="text-align: center; margin-top: 2rem;">
+                {% if jobs.has_prev %}
+                    <a href="{{ url_for('admin.manage_jobs', page=jobs.prev_num) }}" class="btn btn-secondary">Previous</a>
+                {% endif %}
+                
+                {% for page_num in jobs.iter_pages() %}
+                    {% if page_num %}
+                        {% if page_num != jobs.page %}
+                            <a href="{{ url_for('admin.manage_jobs', page=page_num) }}" class="btn btn-secondary">{{ page_num }}</a>
+                        {% else %}
+                            <span class="btn btn-primary">{{ page_num }}</span>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+                
+                {% if jobs.has_next %}
+                    <a href="{{ url_for('admin.manage_jobs', page=jobs.next_num) }}" class="btn btn-secondary">Next</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% else %}
+            <div style="text-align: center; padding: 3rem;">
+                <h3>No jobs posted yet</h3>
+                <p>Start by posting your first job opportunity!</p>
+                <a href="{{ url_for('admin.post_job') }}" class="btn btn-primary shine-btn">Post Your First Job</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

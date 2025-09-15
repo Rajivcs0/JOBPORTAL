@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to Job Nation{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <div class="hero-section">
+        <h1 class="hero-title">Welcome to Job Nation</h1>
+        <p class="hero-subtitle">Find your dream job or hire the best talent</p>
+        
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.user_register') }}" class="btn btn-primary shine-btn">Find Jobs</a>
+            <a href="{{ url_for('auth.admin_register') }}" class="btn btn-secondary shine-btn">Post Jobs</a>
+        </div>
+    </div>
+    
+    <div class="features-section">
+        <div class="feature">
+            <h3>For Job Seekers</h3>
+            <p>Browse thousands of job opportunities from top companies. Apply with your resume and cover letter.</p>
+        </div>
+        <div class="feature">
+            <h3>For Employers</h3>
+            <p>Post jobs and find qualified candidates. Manage applications and hire the best talent.</p>
+        </div>
+        <div class="feature">
+            <h3>Easy Application</h3>
+            <p>Simple and secure application process with real-time status updates.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

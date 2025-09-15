@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for {{ job.title }} - Job Nation{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="job-details" style="background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h1>{{ job.title }}</h1>
+        <p><strong>Company:</strong> {{ job.company }}</p>
+        <p><strong>Location:</strong> {{ job.location or 'Not specified' }}</p>
+        <p><strong>Salary:</strong> {{ job.salary or 'Not specified' }}</p>
+        <p><strong>Job Type:</strong> {{ job.job_type or 'Not specified' }}</p>
+        <p><strong>Posted:</strong> {{ job.posted_date.strftime('%B %d, %Y') }}</p>
+        
+        <h3>Job Description</h3>
+        <p>{{ job.description }}</p>
+        
+        {% if job.requirements %}
+        <h3>Requirements</h3>
+        <p>{{ job.requirements }}</p>
+        {% endif %}
+    </div>
+
+    <div class="application-form" style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h2>Apply for this Position</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="cover_letter">Cover Letter:</label>
+                <textarea id="cover_letter" name="cover_letter" class="form-control" rows="6" required placeholder="Write your cover letter here..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="resume">Upload Resume (PDF or Word document):</label>
+                <input type="file" id="resume" name="resume" class="form-control" accept=".pdf,.doc,.docx" required>
+                <small style="color: #666;">Maximum file size: 5MB</small>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary shine-btn">Submit Application</button>
+                <a href="{{ url_for('user.jobs') }}" class="btn btn-secondary">Back to Jobs</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

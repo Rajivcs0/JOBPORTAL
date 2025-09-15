@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Update Admin Profile - Job Nation{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Update Admin Profile</h1>
+    
+    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <form method="POST">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" class="form-control" value="{{ admin.username }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" class="form-control" value="{{ admin.email }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="organization_name">Organization Name:</label>
+                <input type="text" id="organization_name" name="organization_name" class="form-control" value="{{ admin.organization_name or '' }}" required>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary shine-btn">Update Profile</button>
+                <a href="{{ url_for('admin.profile') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

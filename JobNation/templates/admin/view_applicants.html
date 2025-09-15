@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Applicants for {{ job.title }} - Job Nation{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="job-details" style="background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h1>Applicants for: {{ job.title }}</h1>
+        <p><strong>Company:</strong> {{ job.company }}</p>
+        <p><strong>Posted:</strong> {{ job.posted_date.strftime('%B %d, %Y') }}</p>
+        <p><strong>Total Applications:</strong> {{ applications|length }}</p>
+    </div>
+
+    <div class="table-container">
+        {% if applications %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Applicant Name</th>
+                        <th>Email</th>
+                        <th>Skills</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.applicant.username }}</td>
+                        <td>{{ application.applicant.email }}</td>
+                        <td>{{ application.applicant.skills or 'Not specified' }}</td>
+                        <td>{{ application.applied_date.strftime('%Y-%m-%d') }}</td>
+                        <td><span class="status-badge status-{{ application.status }}">{{ application.status.title() }}</span></td>
+                        <td>
+                            <button onclick="viewApplication({{ application.id }})" class="btn btn-primary btn-sm">View Details</button>
+                            {% if application.status == 'pending' %}
+                                <button onclick="updateStatus({{ application.id }}, 'approved')" class="btn btn-success btn-sm shine-btn">Approve</button>
+                                <button onclick="updateStatus({{ application.id }}, 'rejected')" class="btn btn-danger btn-sm">Reject</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="text-align: center; padding: 3rem;">
+                <h3>No applications received yet</h3>
+                <p>Applications will appear here when job seekers apply for this position.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('admin.manage_jobs') }}" class="btn btn-secondary">Back to Manage Jobs</a>
+    </div>
+</div>
+
+<!-- Application Details Modal -->
+<div id="applicationModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 10px; max-width: 600px; width: 90%;">
+        <h3>Application Details</h3>
+        <div id="applicationContent"></div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button onclick="closeModal()" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function viewApplication(applicationId) {
+    // Fetch application details and show in modal
+    fetch(`/admin/application/${applicationId}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('applicationContent').innerHTML = `
+                <p><strong>Applicant:</strong> ${data.applicant_name}</p>
+                <p><strong>Email:</strong> ${data.applicant_email}</p>
+                <p><strong>Applied Date:</strong> ${data.applied_date}</p>
+                <p><strong>Cover Letter:</strong></p>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                    ${data.cover_letter}
+                </div>
+                ${data.resume_filename ? `<p><strong>Resume:</strong> <a href="/uploads/${data.resume_filename}" target="_blank">Download Resume</a></p>` : '<p>No resume uploaded</p>'}
+            `;
+            document.getElementById('applicationModal').style.display = 'block';
+        });
+}
+
+function updateStatus(applicationId, status) {
+    const response = prompt(status === 'approved' ? 'Add a message for the applicant (optional):' : 'Reason for rejection (optional):');
+    
+    fetch(`/admin/update_application_status/${applicationId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `status=${status}&admin_response=${encodeURIComponent(response || '')}`
+    })
+    .then(() => {
+        location.reload();
+    });
+}
+
+function closeModal() {
+    document.getElementById('applicationModal').style.display = 'none';
+}
+</script>
+{% endblock %}

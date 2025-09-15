@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications - Job Nation{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>My Applications</h1>
+    
+    <div class="table-container">
+        {% if applications %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                        <th>Admin Response</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td><strong>{{ application.job.title }}</strong></td>
+                        <td>{{ application.job.company }}</td>
+                        <td>{{ application.applied_date.strftime('%Y-%m-%d') }}</td>
+                        <td><span class="status-badge status-{{ application.status }}">{{ application.status.title() }}</span></td>
+                        <td>
+                            {% if application.admin_response %}
+                                {{ application.admin_response }}
+                                {% if application.response_date %}
+                                    <br><small style="color: #666;">Responded: {{ application.response_date.strftime('%Y-%m-%d') }}</small>
+                                {% endif %}
+                            {% else %}
+                                <span style="color: #666;">No response yet</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button onclick="viewApplicationDetails({{ application.id }})" class="btn btn-primary btn-sm">View Details</button>
+                            <a href="{{ url_for('user.download_job_pdf', job_id=application.job.id) }}" class="btn btn-secondary btn-sm">Job PDF</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="text-align: center; padding: 3rem;">
+                <h3>No applications submitted yet</h3>
+                <p>Start applying for jobs to see your applications here!</p>
+                <a href="{{ url_for('user.jobs') }}" class="btn btn-primary shine-btn">Browse Jobs</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('user.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<!-- Application Details Modal -->
+<div id="applicationModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 10px; max-width: 600px; width: 90%;">
+        <h3>Application Details</h3>
+        <div id="applicationContent"></div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button onclick="closeApplicationModal()" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const applications = [
+    {% for app in applications %}
+    {
+        id: {{ app.id }},
+        job: {
+            title: "{{ app.job.title }}",
+            company: "{{ app.job.company }}"
+        },
+        applied_date: "{{ app.applied_date.strftime('%Y-%m-%d') }}",
+        status: "{{ app.status }}",
+        cover_letter: "{{ app.cover_letter|e }}",
+        resume_filename: "{{ app.resume_filename or '' }}",
+        admin_response: "{{ app.admin_response or '' }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+function viewApplicationDetails(applicationId) {
+    const application = applications.find(app => app.id === applicationId);
+    if (application) {
+        document.getElementById('applicationContent').innerHTML = `
+            <p><strong>Job:</strong> ${application.job.title} at ${application.job.company}</p>
+            <p><strong>Applied:</strong> ${application.applied_date}</p>
+            <p><strong>Status:</strong> <span class="status-badge status-${application.status}">${application.status}</span></p>
+            <p><strong>Cover Letter:</strong></p>
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                ${application.cover_letter || 'No cover letter provided'}
+            </div>
+            ${application.resume_filename ? `<p><strong>Resume:</strong> ${application.resume_filename}</p>` : '<p>No resume uploaded</p>'}
+            ${application.admin_response ? `<p><strong>Admin Response:</strong></p><div style="background: #e8f4fd; padding: 1rem; border-radius: 5px;">${application.admin_response}</div>` : ''}
+        `;
+        document.getElementById('applicationModal').style.display = 'block';
+    }
+}
+
+function closeApplicationModal() {
+    document.getElementById('applicationModal').style.display = 'none';
+}
+</script>
+{% endblock %}

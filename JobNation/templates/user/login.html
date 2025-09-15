@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Job Seeker Login - Job Nation{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Job Seeker Login</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary shine-btn" style="width: 100%;">Login</button>
+        </form>
+        <div class="auth-links">
+            <p>Don't have an account? <a href="{{ url_for('auth.user_register') }}">Register here</a></p>
+            <p><a href="{{ url_for('forgot.user_forgot_password') }}">Forgot Password?</a></p>
+            <p>Are you an employer? <a href="{{ url_for('auth.admin_login') }}">Login as Employer</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Job Nation{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Choose Login Type</h2>
+        <div class="login-choice-buttons">
+            <a href="{{ url_for('auth.user_login') }}" class="btn btn-primary shine-btn">Login as Job Seeker</a>
+            <a href="{{ url_for('auth.admin_login') }}" class="btn btn-secondary shine-btn">Login as Employer</a>
+        </div>
+        <div class="auth-links">
+            <p>Don't have an account?</p>
+            <a href="{{ url_for('auth.user_register') }}">Register as Job Seeker</a> | 
+            <a href="{{ url_for('auth.admin_register') }}">Register as Employer</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

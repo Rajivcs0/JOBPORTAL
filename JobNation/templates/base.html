@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Job Nation{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('landing') }}" class="nav-brand">Job Nation</a>
+            <div class="nav-menu">
+                {% if current_user.is_authenticated %}
+                    {% if session.get('user_type') == 'user' %}
+                        <a href="{{ url_for('user.dashboard') }}" class="nav-link">Dashboard</a>
+                        <a href="{{ url_for('user.jobs') }}" class="nav-link">Jobs</a>
+                        <a href="{{ url_for('user.profile') }}" class="nav-link">Profile</a>
+                    {% elif session.get('user_type') == 'admin' %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="nav-link">Dashboard</a>
+                        <a href="{{ url_for('admin.post_job') }}" class="nav-link">Post Job</a>
+                        <a href="{{ url_for('admin.manage_jobs') }}" class="nav-link">Manage Jobs</a>
+                        <a href="{{ url_for('admin.profile') }}" class="nav-link">Profile</a>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}" class="nav-link">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login_choice') }}" class="nav-link">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">
+                            {{ message }}
+                            <span class="flash-close">&times;</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Job Nation. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

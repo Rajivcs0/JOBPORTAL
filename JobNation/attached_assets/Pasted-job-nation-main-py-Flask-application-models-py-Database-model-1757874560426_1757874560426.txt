@@ -1,0 +1,42 @@
+job-nation/
+├── main.py              # Flask application
+├── models.py            # Database models
+├── templates/           # HTML templates
+│   ├── base.html
+│   ├── landing.html
+│   ├── user/           # User pages
+        ├── application.html
+        ├── dashboard.html
+        ├── forgot_password.html
+        ├── login.html
+        ├── profile.html
+        ├── jobs.html
+        ├── register.html
+         ├── update_profile.html
+│   └── admin/          # Admin pages
+        ├── view_applicants.html
+        ├── dashboard.html
+        ├── forgot_password.html
+        ├── login.html
+        ├── manage_jobs.html
+        ├── profile.html
+        ├── post_jobs.html
+        ├── register.html
+         ├──update_profile.html
+├── static/             # CSS and JavaScript
+│   ├── css/style.css
+│   └── js/main.js
+└── SERVER_GUIDE.md     # This guide
+
+This is I want a project structure. When a admin post a job in admin\post_jobs.html it will display on the user\jobs.html. the user apply the job which from admin it will show on the admin’s view_applicants.html. in view_applicants.html the admin can approve the application from the user. When the admin approve it will shows on the user side. In users\jobs.html the user can have two options one for apply another one for download a details of jobs as pdf which come from admin side.
+I want a database a sqlite 3 server database I have a db browser sqlite 3 in my laptop,.
+The database contains the 
+	Admin – username, email id, password, organization name, what are the jobs is posted 
+	User – username, email id, password, what are the skills user  have
+In profile.html it will show the username, skills and email id for user and he username, skills and email id, organization for user.
+Users\update_profile.html – the user can modifies the skills, username and email,  not password and it will automatically update on the database. It is easy when the user to relogin
+Admin\update_profile.html – the admin can modifies the organization name, username and email,  not password and it will automatically update on the database. It is when the user to relogin.
+Admin\forgot_password.html -  the admin can change the password when they aren’t remind their password. It is easy to relogin into their account.
+user\forgot_password.html -  the admin can change the password when they aren’t remind their password. It is easy to relogin into their account.
+Set the css file with a hover button with shinning colours.
+

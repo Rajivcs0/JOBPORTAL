@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Job Nation{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>My Profile</h1>
+    
+    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <div class="profile-info">
+            <h3>Personal Information</h3>
+            
+            <div class="profile-field">
+                <label><strong>Username:</strong></label>
+                <p>{{ user.username }}</p>
+            </div>
+            
+            <div class="profile-field">
+                <label><strong>Email:</strong></label>
+                <p>{{ user.email }}</p>
+            </div>
+            
+            <div class="profile-field">
+                <label><strong>Skills:</strong></label>
+                <p>{{ user.skills or 'No skills added yet' }}</p>
+            </div>
+            
+            <div class="profile-field">
+                <label><strong>Member Since:</strong></label>
+                <p>{{ user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('user.update_profile') }}" class="btn btn-primary shine-btn">Edit Profile</a>
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-field {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-field:last-child {
+    border-bottom: none;
+}
+
+.profile-field label {
+    display: block;
+    color: #667eea;
+    margin-bottom: 0.5rem;
+}
+
+.profile-field p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+</style>
+{% endblock %}
